@@ -930,7 +930,7 @@ mission "Corporate espionage [1]"
 	repeat
 	deadline 1 3
 	to offer
-		random < 10
+		random < 5
 	source
 		government "Free Worlds" Syndicate Neutral
 	destination
@@ -1577,6 +1577,7 @@ phrase "midnight frontier report"
 	word
 		"recently added a heavy warship to his fleet. "
 		"has been smuggling slaves to a buyer in the Paradise Planets. "
+		"is supplying weapons to other pirate gangs. "
 		"has acquired a strange weapon of unknown origin. "
 		"is planning to steal the ${civilian}'s cargo. "
 		"looted a weird artifact from some alien ruins. "
@@ -1585,8 +1586,9 @@ phrase "midnight frontier report"
 		"is planning to ambush the ${republic capital}. "
 		"is distributing a new drug through the frontier. "
 		"is currently transporting a person of interest. "
+		"installed a stolen prototype on his flagship. "
 	word
-		"Hopefully delivering this information will be worth your effort."
+		"Hopefully delivering this information to <destination> will be worthwhile."
 
 phrase "midnight frontier reward"
 	word
@@ -1596,21 +1598,23 @@ mission "Midnight Frontier Report [Core]"
 	job
 	repeat
 	name "Frontier Report"
-	description "Reliable information on pirate activity may be valuable to the Republic. Investigate <stopovers>. Then return to <destination> and file a report with Republic Intelligence."
-	source Earth
+	description "Reliable information on pirate activity may be valuable to the Syndicate. Investigate <stopovers>. Then return to <destination> and file a report with Syndicate Security."
+	source Foundry
 	stopover
-		attributes "core pirate"
+		attributes "pirate"
 		attributes "spaceport"
 	to offer
-		not "event: joined the free worlds"
+		has "event: joined the syndicate"
 		not "Midnight Frontier Report [Core]: active"
 		"combat rating" >= 1000
 		"reputation: Republic" >= 20
 	to fail
-		has "event: joined the free worlds"
+		or
+			has "event: joined the free worlds"
+			has "event: joined the republic"
 	on stopover
 		set "midnight frontier snooped"
-		"midnight frontier snooping" ++
+		"midnight frontier snooping" += 5
 		dialog phrase "midnight frontier report"
 	on complete
 		payment 25000
@@ -1624,18 +1628,21 @@ mission "Midnight Frontier Report [North]"
 	description "Reliable information on pirate activity may be valuable to the Republic. Investigate <stopovers>. Then return to <destination> and file a report with Republic Intelligence."
 	source Earth
 	stopover
-		attributes "north pirate"
+		attributes "pirate"
 		attributes "spaceport"
 	to offer
 		not "event: joined the free worlds"
+		not "event: joined the syndicate"
 		not "Midnight Frontier Report [North]: active"
 		"combat rating" >= 1000
 		"reputation: Republic" >= 20
 	to fail
-		has "event: joined the free worlds"
+		or
+			has "event: joined the free worlds"
+			has "event: joined the syndicate"
 	on stopover
 		set "midnight frontier snooped"
-		"midnight frontier snooping" ++
+		"midnight frontier snooping" += 5
 		dialog phrase "midnight frontier report"
 	on complete
 		payment 25000
@@ -1646,21 +1653,23 @@ mission "Midnight Frontier Report [South]"
 	job
 	repeat
 	name "Frontier Report"
-	description "Reliable information on pirate activity may be valuable to the Republic. Investigate <stopovers>. Then return to <destination> and file a report with Republic Intelligence."
-	source Earth
+	description "Reliable information on pirate activity may be valuable to the Free Worlds. Investigate <stopovers>. Then return to <destination> and file a report with the Free Worlds Militia."
+	source Bourne
 	stopover
-		attributes "south pirate"
+		attributes "pirate"
 		attributes "spaceport"
 	to offer
-		not "event: joined the free worlds"
+		has "event: joined the free worlds"
 		not "Midnight Frontier Report [South]: active"
 		"combat rating" >= 1000
 		"reputation: Republic" >= 20
 	to fail
-		has "event: joined the free worlds"
+		or
+			has "event: joined the syndicate"
+			has "event: joined the republic"
 	on stopover
 		set "midnight frontier snooped"
-		"midnight frontier snooping" ++
+		"midnight frontier snooping" += 5
 		dialog phrase "midnight frontier report"
 	on complete
 		payment 25000
@@ -1679,13 +1688,13 @@ mission "Midnight Frontier Snooping"
 		has "midnight frontier snooped"
 		random < "midnight frontier snooping"
 	on enter
+		clear "midnight frontier snooping"
 		dialog `A ship entering the system hails you: "Our employer doesn't like rats snooping around his business. So he hired us for pest control."`
 	npc kill
 		government "Bounty Hunter"
 		personality entering heroic coward nemesis
 		fleet "Bounty Hunters"
 		on kill
-			"midnight frontier snooping" --
 			fail
 	npc kill
 		to spawn
@@ -1695,7 +1704,6 @@ mission "Midnight Frontier Snooping"
 		personality entering heroic coward nemesis
 		fleet "Bounty Hunters"
 		on kill
-			"midnight frontier snooping" --
 			fail
 	npc kill
 		to spawn
@@ -1705,7 +1713,6 @@ mission "Midnight Frontier Snooping"
 		personality entering heroic coward nemesis
 		fleet "Bounty Hunters"
 		on kill
-			"midnight frontier snooping" --
 			fail
 	npc kill
 		to spawn
@@ -1715,7 +1722,6 @@ mission "Midnight Frontier Snooping"
 		personality entering heroic coward nemesis
 		fleet "Bounty Hunters"
 		on kill
-			"midnight frontier snooping" --
 			fail
 
 

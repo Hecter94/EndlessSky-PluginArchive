@@ -101,6 +101,7 @@ ship "Blight Shadow"
 		"shield energy" 1
 		"depleted shield delay" 200
 		"hull repair rate" 3
+		"hull energy" .1
 		"hull protection" 2
 		"corrosion protection" 3
 		"corrosion resistance" 1
@@ -212,7 +213,7 @@ ship "Blight Hatchling"
 		"shield energy" 1
 		"depleted shield delay" 200
 		"hull repair rate" 2
-		"hull energy" .5
+		"hull energy" .05
 		"hull protection" 1
 		"corrosion protection" 3
 		"corrosion resistance" 1
@@ -235,7 +236,7 @@ ship "Blight Hatchling"
 		"jump out sound" "jump out red"
 		"ramscoop" 1
 		"solar collection" 2
-		"active cooling" 0.6
+		"active cooling" 0.06
 		"cooling energy" -0.5
 		weapon
 			"blast radius" 25
@@ -1333,8 +1334,8 @@ outfit "Anomalous Husk"
 	"outfit space" -1
 	"drag" 0.04
 	"unplunderable" 1
-	"heat capacity" 1.718
-	description "Trace amounts of dessicated biological residue are attached to this mass of glassy material. It appears to be well suited for absorbing heat, but otherwise does not appear to possess be any unusual physical properties."
+	"heat capacity" 2.718
+	description "Trace amounts of dessicated biological residue are attached to this mass of glassy material. It appears to be well suited for absorbing heat, but otherwise does not appear to possess any unusual physical properties."
 
 fleet "Infested Blight Aberrant"
 	names "blight shadow"
@@ -1412,6 +1413,7 @@ ship "Blight Mutation"
 		"shield energy" 2
 		"depleted shield delay" 200
 		"hull repair rate" 4
+		"hull energy" .2
 		"hull protection" 2
 		"corrosion protection" 3
 		"corrosion resistance" 1
@@ -1574,6 +1576,7 @@ ship "Blight Horror"
 		"shield energy" 4
 		"depleted shield delay" 200
 		"hull repair rate" 5
+		"hull energy" .4
 		"hull protection" 2
 		"corrosion protection" 3
 		"corrosion resistance" 1
@@ -1636,7 +1639,7 @@ outfit "Blood Lightning?"
 		sound "zapper"
 		icon "icon/blightning"
 		"hit effect" "blood lightning impact"
-		"fire effect" "blood sparks"
+		"fire effect" "firing sparks"
 		"target effect" "blood sparks" 60
 		"inaccuracy" .3
 		"turret turn" 180
@@ -1648,7 +1651,8 @@ outfit "Blood Lightning?"
 		"shield damage" 8.7
 		"hull damage" 11.1
 		"scrambling damage" .2
-	description "The red lightning generated from this organ will slightly recharge the batteries of a ship struck by it. This is accompanied by a weapon jamming effect similar to, but different from, ionization."
+		"slowing damage" 0.039
+	description "The red lightning generated from this organ will slightly recharge the batteries of a ship struck by it. This is accompanied by disruptions to weapon and engine systems."
 
 
 
@@ -1662,15 +1666,15 @@ effect "blood sparks"
 	"random velocity" 1
 
 effect "blood lightning impact"
-	sprite "effect/blood spark"
+	sprite "effect/blightning impact"
 		"no repeat"
 		"frame rate" 30
 	sound "ion impact"
-	"lifetime" 1
+	"lifetime" 9
 	"random angle" 360
 	"random spin" 30
-	"random velocity" 1
-	"velocity scale" .05
+	"random velocity" 2
+	"velocity scale" -.05
 
 
 
@@ -1700,14 +1704,13 @@ fleet "Small Blight Horror"
 
 ship "Blight Terror"
 	noun "creature"
-	sprite "ship/blight shadow/blight shadow"
+	sprite "ship/blight terror/blight terror"
 		"rewind"
-		"scale" 2
 	"never disabled"
 	attributes
 		"automaton" 1
-		category "Drone"
-		"cost" 500000
+		category "Yacht"
+		"cost" 5000000
 		"shields" 14400
 		"hull" 28800
 		"crew equivalent" 24
@@ -1724,6 +1727,7 @@ ship "Blight Terror"
 		"shield energy" 4
 		"depleted shield delay" 200
 		"hull repair rate" 5
+		"hull energy" .4
 		"hull protection" 2
 		"corrosion protection" 3
 		"corrosion resistance" 1
@@ -1754,18 +1758,119 @@ ship "Blight Terror"
 			"corrosion damage" 21.5
 			"hit force" -4800
 	outfits
-		"Energy Absorber?" 4
+		"Blightning?"
 		"Energy Drainer?"
-	gun -10 -38 "Energy Absorber?"
-	gun -5 -38 "Energy Absorber?"
-	gun 0 -38 "Energy Drainer?"
-	gun 5 -38 "Energy Absorber?"
-	gun 10 -38 "Energy Absorber?"
+		"Energy Absorber?" 4
+	gun 0 -45 "Blightning?"
+	gun -10 -43 "Energy Absorber?"
+	gun -5 -43 "Energy Absorber?"
+	gun 0 -43 "Energy Drainer?"
+	gun 5 -43 "Energy Absorber?"
+	gun 10 -43 "Energy Absorber?"
 	leak "green blood" 60 100
 	explode "green blood" 100
 	"final explode" "green blood"
 	description "An invasive species from beyond our galaxy. They primarily survive by absorbing various forms of energy."
-	description "A Blight Shadow that has gorged itself on an unusual source of energy can become a Blight Terror, growing to an absurd size."
+	description "A Blight Shadow that has gorged itself on an unusual source of energy can become a Blight Terror, growing to an absurd size. It can regurgitate bursts of excess energy that can recharge batteries but disrupt weapon and engine systems."
+
+outfit "Blightning?"
+	category "Guns"
+	thumbnail "outfit/unknown"
+	cost 1200000
+	"gun ports" -1
+	"unplunderable" 1
+	weapon
+		sprite "projectile/blightning"
+			"frame rate" 15
+			"rewind"
+		sound "blightball"
+		icon "icon/blightning"
+		"fire effect" "firing sparks" 20
+		"inaccuracy" 2
+		"reload" 90
+		"lifetime" 0
+		"velocity override" 3
+		"range override" 1800
+		"firing energy" 240
+		"acceleration" 0.1
+		"drag" .02
+		"homing"
+			"throttle control"
+		"tracking" .5
+		"submunition" "Blightning Submunition"
+		"submunition" "Blightning Submunition"
+			"offset" 1 0
+			"facing" 33
+		"submunition" "Blightning Submunition"
+			"offset" -1 0
+			"facing" -33
+
+outfit "Blightning Submunition"
+	weapon
+		sprite "projectile/blightning"
+			"frame rate" 15
+			"rewind"
+		"hit effect" "blood lightning impact" 180
+		"live effect" "blightning spark" 140
+		"live effect" "blightning trail" 140
+		"live effect" "blightning twinkle" 560
+		"target effect" "blood sparks" 180
+		"inaccuracy" 2
+		"velocity" 3
+		"lifetime" 1800
+		"turn" 0.5
+		"acceleration" 0.1
+		"drag" .02
+		"homing"
+			"throttle control"
+		"tracking" .5
+		"shield damage" 518
+		"hull damage" 666
+		"energy damage" -180
+		"scrambling damage" 12
+		"slowing damage" 2.34
+		"blast radius" 20
+		"safe"
+
+effect "firing sparks"
+	sprite "effect/firing sparks"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 19
+	"random angle" 30
+	"random spin" 100
+	"random velocity" 4
+
+effect "blightning spark"
+	sprite "effect/blightning impact"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 11
+	"random angle" 360
+	"random spin" 10
+	"random velocity" 3
+	"velocity scale" 1.1
+
+effect "blightning trail"
+	sprite "effect/blood spark"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 9
+	"random angle" 360
+	"random frame rate" 6
+	"random velocity" 5
+	"random spin" 10
+	"velocity scale" 0.3
+
+effect "blightning twinkle"
+	sprite "effect/firing sparks"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 8
+	"random angle" 360
+	"random velocity" 3
+	"random spin" 10
+	"velocity scale" 0.1
 
 fleet "Small Blight Terror"
 	names "blight shadow"

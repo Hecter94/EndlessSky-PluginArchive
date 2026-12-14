@@ -84,16 +84,16 @@ mission "Hope's Salvage: Cold Storage 2"
 				die
 			
 			label wait
-			`	Hours pass as freezing winds whip against the hull of the <ship>. After a long night, the storm abates and you realize the <ship> is half buried in the snow. You are warming the engines in preparation for dislodging the <ship> from its icy tomb when a hail comes in. "<ship>, are you alright?" It's Rysandel. "<first>, I am glad you and your crew survived. We were not so fortunate. Can you pick us up? The Dreaming Solstice didn't make it through the storm. Half the crew perished in the crash."`
+			`	Hours pass as freezing winds whip against the hull of the <ship>. After a long night, the storm abates and you realize the <ship> is half buried in the snow. You are warming the engines in preparation for dislodging the <ship> from its icy tomb when a hail comes in. "<ship>, are you alright?" It's Rysandel. "<first>, I am glad you and your crew survived. We were not so fortunate. Can you pick us up? The Dreaming Solstice did not make it through the storm. Half the crew perished in the crash."`
 			choice
 				`	"Sorry for your loss."`
-			`	"Thank you," Rysandel signs, a hint of sorrow in his motions. "<origin> is a harsh planet. I'm transmitting our location to you. We await your arrival."`
+			`	"Thank you," Rysandel signs, a hint of sorrow in his motions. "<origin> is a harsh planet. I am transmitting our location to you. We await your arrival."`
 			choice
 				`	(Search for the survivors.)`
 			scene "ship/rao'xeris"
 			`	As the <ship> takes flight, you scan the frozen wastes below. Another ship lies half buried in the snow some distance from Rysandel's location. It isn't the Dreaming Solstice...`
 			``
-			`	After rescuing the survivors, you investigate this other ship. It isn't the missing Starling that Rysandel was looking for, but the frozen remains of humans wearing Remnant style clothing are preserved outside of the ship. They must have been caught in a blizzard like the one you endured. They and the ship they found must have been hidden beneath the snow for centuries. Rysandel sees to the burial of the dead while you work on gaining entry into the ship.`
+			`	After rescuing the survivors, you investigate this other ship. It isn't the missing Starling that Rysandel was looking for, but the frozen remains of humans wearing Remnant style clothing are preserved outside of the ship. They must have been caught in a blizzard like the one you endured. They and the ship nearby must have been hidden beneath the snow for centuries. Rysandel sees to the burial of the dead while you work on gaining entry into the ship.`
 			``
 			`	It's some kind of mining ship, but it appears to have been partially modified. A lot of the preliminary work to convert this vessel into a light warship has already been done. Perhaps desperate survivors during the collapse of the Builder's civilization were responsible. Or maybe it was the frozen Remnant found outside. The truth of this mystery is lost to the passage of time.`
 			``
@@ -103,7 +103,7 @@ mission "Hope's Salvage: Cold Storage 2"
 			scene "outfit/keystone"
 			`	Rysandel looks doubtful. "We could do that. But captain <last>, how do you plan to get it out of the Graveyard? I don't see a Quantum Key Stone on it. We can salvage the one in the wreckage of the Dreaming Solstice, but we lack the tools to install it."`
 			choice
-				`	"Fly this ship for me and you'll see."`
+				`	"Fly this ship for me and I'll show you."`
 			`	Rysandel smiles. "I guess I will be working with you from now on."`
 				accept
 	npc
@@ -276,3 +276,141 @@ mission "Parii'het shipyard: Veliante'ixis"
 				decline
 	on defer
 		set "Randomize Parii'het shipyard: Veliante'ixis"
+
+
+mission "Midnight Xeno'het 1"
+	transition
+	name "Xeno'het"
+	description "A new type of Ka'het has emerged from the wormhole at Ossipago. Perhaps Taely on <destination> would like to learn about this."
+	source
+		system Ossipago
+	destination Viminal
+	to offer
+		has "event: midnight add armored ka'het"
+		has "First Contact: Ka'het: Remnant 1B: offered"
+		has "event: remnant: cognizance calm"
+		has "event: remnant: lab availability"
+		random < 70 - ( "xeno'het destroyed" * 69 )
+	on offer
+		conversation
+			scene "thumbnail/xeno'het-thumb"
+			`The wormhole in this system swirls violently before vomiting out a ship you haven't seen before! A new type of Ka'het lurches forth from the anomaly, damaged but intact. Covered in thick armored plating, it is gigantic compared to its bretheren.`
+				accept
+	npc
+		government "Ka'het"
+		system Ossipago
+		personality target waiting staying forbearing plunders harvests timid
+		"cargo settings"
+			cargo 2
+			commodities "Medical" "Food"
+		ship "Xeno'het" "Fobia'het"
+		on disable
+			dialog `The Xeno'het has stopped moving. Perhaps Taely on <destination> would like to learn about this.`
+		on kill
+			set "xeno'het destroyed"
+
+mission "Midnight Xeno'het 2"
+	landing
+	name "Xeno'het"
+	description "Transport Taely to the disabled Xeno'het in <waypoints>."
+	source Viminal
+	waypoint Ossipago
+	passengers 1
+	blocked "You'll need a free bunk on the <ship> for the next mission."
+	to offer
+		has "Midnight Xeno'het 1: done"
+	on offer
+		conversation
+			branch "xeno'het destroyed"
+				has "xeno'het destroyed"
+			scene "outfit/research laboratory"
+			scene "outfit/salvage scanner"
+			`As soon as you arrive, you quickly locate Taely and inform her of the Xeno'het encountered at <waypoints>.`
+			`	"This is a rare opporunity. We have never encountered a living Ka'het outside of the Graveyard." She leaves instructions to one of her subordinates then turns to you. "It may already be dead. There is no time to spare. Take me to this new Ka'het and bring your best scanning equipment." From the determined expression on her face, refusal is not an option.`
+				accept
+			label "xeno'het destroyed"
+			action
+				clear "Midnight Xeno'het 1: done"
+			scene "thumbnail/xeno'het-thumb"
+			`As soon as you arrive, you quickly locate Taely and inform her of the destroyed Xeno'het.`
+			`	"That is unfortunate. We have never encountered a living Ka'het outside of the Graveyard. The opportunity to study it may never present itself again. Please be more careful with these types of encounters in the future."`
+				decline
+	on enter Ossipago
+		conversation
+			scene "thumbnail/xeno'het-thumb"
+			`The Xeno'het is still here, adrift. Taely inhales sharply at the sight of the unfamiliar shell. Mesmerized by the alien object, a few moments pass before she signs "Please perform a full scan on it, then take us close enough to collect samples."`
+				accept
+	npc "scan cargo" "scan outfits" "board"
+		government "Ka'het"
+		system Ossipago
+		personality target waiting staying forbearing plunders harvests timid derelict
+		"cargo settings"
+			cargo 0
+		ship "Xeno'het (shell)" "Fobia'het"
+		on board
+			conversation
+				scene "outfit/void sprite parts"
+				`Inside the shell, most of the Xeno'het's remains have been butchered and scavenged. You recall the Korath harvesting Void Sprites for meat in a similar fashion.`
+				choice
+					`	"Looks like the Korath got to it."`
+					`	"It's good that Plum isn't here to see this."`
+				`	Taely nods and wastes no time collecting samples, both biological and technical. "At least they left something for Plum to study." She packs it all away and is ready for the return trip to Viminal.`
+					accept
+	on fail
+		dialog `[MISSION FAILED] Either your passenger died or the target ship was destroyed before you could study it. If life were a game, you could load a save file and try again.`
+	on complete
+		payment 1000000
+		event "xeno'het studies" 14
+		conversation
+			`Taely has been eager to get started on researching the Xeno'het. "Thank you for your assistance, <first>!" A copy of the scanner data is uploaded to the Remnant network. Taely keeps the technical samples for her team to study while sending the biological samples to Plum. You receive a notification that "Remnant Logistics" has made a deposit of <payment> to your account. "That is a small price to pay. The value of the data and samples we collected from this rare encounter may be incalculable to the future development of the Remnant."`
+
+event "xeno'het studies"
+
+mission "Midnight Xeno'het 3"
+	minor
+	invisible
+	source 
+	to offer
+		has "Midnight Xeno'het 2: done"
+		has "event: xeno'het studies" 
+	on offer
+		conversation
+			`While refueling the <ship>, Plum passes your landing pad and greets you excitedly. "Hello <first>! Thank you for your part in helping us learn about the Xeno'het. The small scraps of flesh were a treasure trove of data!"`
+			choice
+				`	"What did you learn from them?"`
+				`	"I'm glad it was worth something."`
+					goto worth
+			`	Plum doesn't hesitate to share his research findings. "The Xeno'het was a very old specimen, roughly double the age of previous Ka'het biological samples we have studied! Perhaps that explains why we have not seen one before. Most of their species die violently before they reach such a venerable age."`
+			label learn
+			choice
+				`	"How did it pass through the Wormhole?"`
+					to display
+						not "xeno'het wormhole"
+				`	"Could more of these be a threat?"`
+					to display
+						not "xeno'het danger"
+					goto danger
+				`	"Why did it leave the Graveyard?"`
+					to display
+						has "xeno'het wormhole"
+						has "xeno'het danger"
+					goto end
+			action
+				set "xeno'het wormhole"
+			`	Plum pulls out a datapad. "I have discussed this with Taely, and her findings confirm previous theories that the shell hardware likely had properties similar to a Quantum Key Stone when it was fully intact!"`
+				goto learn
+			label danger
+			action
+				set "xeno'het danger"
+			`	"That was Chilia's concern. As I concluded earlier, this was a very elderly specimen. We may not see another during our lifetimes! For now, I do not believe more Xeno'het appearing will be a threat to be concerned with."`
+				goto learn
+			label end
+			action
+				clear "xeno'het wormhole"
+				clear "xeno'het danger"
+				set "xeno'het conclusions"
+			`	"We are still uncertain of the Xeno'het's motive for forcing its way through the unstable wormhole. Chilia thinks the Xeno'het was searching for a way to attack us. Taely thinks the Xeno'het was originally programmed by the Builders for the purpose of traveling through the wormholes. I believe that this action was a consequence of the creature's advanced age." Plum looks to the sky. "It may have been tired of being trapped for so long and wanted to be free." After a moment he looks back at you. "Of course, there is always more to research and old conclusions may shift after studying new data. Thank you again for helping us in our efforts." Plum leaves, seemingly satisfied with your conversation."`
+				decline
+			label worth
+			`	Plum nods then leaves silently, seemingly disappointed with your response. Perhaps he was hoping you would be more interested in his research findings.`
+				decline

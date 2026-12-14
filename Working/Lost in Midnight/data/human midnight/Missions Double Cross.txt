@@ -821,7 +821,7 @@ mission "Midnight Smugglers False Hope 1"
 	destination "Shroud"
 	to offer
 		has "Pirate Blockade: done"
-		has "license: Militia"
+		has "event: joined the free worlds"
 		random < 70
 	on offer
 		conversation
@@ -906,7 +906,7 @@ mission "Midnight Smugglers False Hope 2"
 			action
 				set "trusted slipstein"
 				log `I met another captain who agreed to lead slaves to freedom from pirate oppression. After escorting them to Shroud, the slaves were still in chains. Captain Slipstein assured me that this was a safety measure to protect them and others until the former slaves have been reeducated for assimilation into Shroud's society.`
-			`	One of Slipstein's crew drives the truck away. Whatever fate await its passengers is out of your hands...`
+			`	One of Slipstein's crew drives the truck away. Whatever fate awaits its passengers is out of your hands...`
 				decline
 			label slaves
 			`	He scowls. "Looks like you won't let this go. How about another 80,000 credits? Just forget about them and go on with your life." He glances at the rest of his crew...`
@@ -977,7 +977,8 @@ mission "Midnight Smugglers False Hope 3"
 		has "bribed by slipstein"
 		not "destroyed slipstein"
 		not "license: Nightmare Fuel"
-		random < 50
+		not "Midnight Smugglers False Hope 3: active"
+		random < 50 + ( "Midnight Smugglers False Hope 3: aborted" * 20 )
 	on offer
 		conversation
 			`You find Captain Slipstein at your landing pad. "Good to see you again Captain <last>. Come now. I've decided you'll be escorting my fleet to <destination>. You'll receive <payment>, just like before." He starts walking away without waiting for you to respond.`
@@ -987,6 +988,8 @@ mission "Midnight Smugglers False Hope 3"
 				`	"No I'm not."`
 			`	He turns back in anger. "Oh yes you are you worm! You accepted my bonus payment. The credit log links us now. I own you. Now be an obedient worm and do as you're told." Again, he walks off without waiting for your response. There may be only one way to get out of this...`
 				accept
+	on accept
+		clear "Midnight Smugglers False Hope 3: aborted"
 	npc
 		to spawn
 			"armament deterrence" >= 6
@@ -1026,10 +1029,37 @@ mission "Midnight Smugglers False Hope 3"
 			dialog "With Slipstein gone, you may finally be free of the invisible leash the credit log placed on you."
 	on visit
 		dialog phrase "generic arrived-without-npc dialog"
+	on abort
+		set "license: Nightmare Fuel"
+		dialog "You ditched Slipstein. Hopefully the credit link to him doesn't become a problem..."
 	on complete
 		payment 200000
 		set "license: Nightmare Fuel"
 		dialog "Slipstein pays you <payment>, buying your silence as his cargo is lead away in chains to an unknown fate."
+
+mission "Midnight Smugglers False Hope Slipstein Link"
+	entering
+	non-blocking
+	invisible
+	repeat
+	destination Earth
+	to offer
+		has "Midnight Smugglers False Hope 3: aborted"
+		not "outfit: Slipstein Link Token"
+	on offer
+		outfit "Slipstein Link Token" 1
+		fail
+
+mission "Midnight Smugglers False Hope Slipstein Unlink"
+	landing
+	non-blocking
+	invisible
+	repeat
+	to offer
+		has "outfit (removable): Slipstein Link Token"
+	on offer
+		outfit "Slipstein Link Token" -1
+		fail
 
 
 outfitter "Syndicate Research"

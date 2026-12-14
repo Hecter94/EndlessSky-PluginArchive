@@ -1,0 +1,168 @@
+# Copyright (c) 2026 by Michael Arsollon
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+
+
+# adds altered sprite/thumbnail and display name
+overwrite
+ship "Rano'erek" "Rano'erek (Ground Assault)"
+	"display name" "Rano'erek Ga"
+	"crew" 449
+	add attributes
+		"bunks" 92
+		"mass" 115
+		"cargo space" -120
+		"outfit space" -248
+	outfits
+		"Banisher Grav-Turret" 2
+		"Warder Anti-Missile" 2
+		"Double Plasma Core"
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 449
+		"Reverser (Asteroid Class)"
+		"Steering (Lunar Class)"
+		"Thruster (Lunar Class)"
+		"Hyperdrive"
+		"Jump Drive"
+	turret
+	turret
+	turret
+	turret "Warder Anti-Missile"
+	turret "Banisher Grav-Turret"
+	turret "Warder Anti-Missile"
+	turret "Banisher Grav-Turret"
+	description "After the Korath were exiled from their homelands, efficient resource collection became a priority. World-ships were too precious to risk on dangerous forays, and raiders lacked the cargo capacity. The Rano'erek-class Asteroid Dredging Ship, named for a respected civilian politician and economist, was born as an answer to this problem."
+	description "	This Rano'erek has modifications which optimize it as a troop carrier for ground assault missions."
+
+
+# sets Nightmare Fuel if the stowaway is knowingly airlocked
+# adds option to use the Brig if one is installed on the flagship
+overwrite
+mission "Timothy Radrickson 1: Stowaway"
+	invisible
+	non-blocking
+	landing
+	source
+		near "Zeta Aquilae" 3 10
+		government "Republic" "Free Worlds" "Independent" "Pirate" "Neutral"
+	destination "Rand"
+	to offer
+		has "event: remembrance day"
+		random < 2
+	on enter
+
+	# You will see this conversation after the first jump you make.
+	on enter
+		conversation
+			`Upon completing your jump, one of your internal sensors begins to beep. You flick off the siren and check the diagnostic report: apparently there is a non-negligible heat source detected in the food storage of your ship.`
+				to display
+					not "entered system by: takeoff"
+			`Upon taking off, one of your internal sensors begins to beep. You flick off the siren and check the diagnostic report: apparently there is a non-negligible heat source detected in the food storage of your ship.`
+				to display
+					has "entered system by: takeoff"
+			`	As problems go, it is not a particularly alarming one: there are plenty of reasons there may be a heat spike in storage, and most of them would not require the captain of the ship to investigate.`
+			`	It is unusual, however.`
+			choice
+				`	(Investigate.)`
+					goto check
+				`	(Ignore the sensor.)`
+
+			action
+				fail
+				event "timothy radrickson: mummy" 41
+			`	You turn off the alarm and return your focus to piloting your ship.`
+				decline
+
+			label check
+			`	After a short search, and the rearranging of quite a few deceptively heavy boxes, you are able to track the heat signature to a foodstuff crate you recently took on. It has yet to be opened, but you can tell its seal has already been tampered with.`
+			choice
+				`	(Open the crate.)`
+					goto crate
+				`	(Dump the crate out the airlock.)`
+
+			action
+				fail
+				set "timothy radrickson: jettisoned"
+			`	As the crate tumbles out into lifeless space your onboard sensors quickly note the anomalous heat signature disappear. Whatever was in that crate is no longer your problem, and probably won't be anyone else's either.`
+				decline
+
+			label crate
+			`	You pry open the crate. It should be full of meals for your journey, but after removing the lid you discover a dirty, disheveled man.`
+			`	Before you have a chance to say anything, the man looks up at you with narrowed, pained eyes, and whimpers. "P-p-please. I just had to get away. I-I-It wasn't safe. I had to get away." He weakly holds up his hands.`
+			choice
+				`	"Who are you?"`
+				`	"Where's my food?"`
+
+			`	"T-T-Timothy Radrickson. I-I tossed your food out to make room. I am sorry. I am so sorry. I have no money to pay you back. I just h-h-had to leave. They were after me. I owed money. I had nothing. Please. Any other world will do. I just need to get away. I just need to start anew. I'll p-p-pay you back, I swear. I swear. I will. I swear."`
+			choice
+				`	"Is there somewhere you'd like to go?"`
+					goto somewhere
+				`	"Fine. I'll drop you off at the next port."`
+					goto port
+				`	"You'll be riding in the brig until I hand you over to the authorities."`
+					to display
+						has "outfit (flagship installed): Brig"
+					goto brig
+				`	"I know where you're going. The airlock."`
+
+			action
+				fail
+				set "timothy radrickson: airlock"
+				set "license: Nightmare Fuel"
+			`	The feeble man screams as you drag him out of the crate and toward the airlock. He ineptly squirms as you shove him past the bulkhead seals. He falls to his knees shuddering, and he scrunches up with terror. You close the airlock, silencing his shrill screams, and hit the button to open the outside airlock. The man is promptly sucked out into cold, cruel space and crystallizes before becoming this system's newest comet.`
+				decline
+
+			label brig
+			action
+				fail
+				set "timothy radrickson: brig"
+			`	The feeble man screams as you drag him out of the crate and toward the brig. He ineptly squirms as you shove him inside and seal the lock.`
+			`	You notice his lingering stench clinging to you after your scuffle and get yourself cleaned up before going back to running the ship.`
+				decline
+
+			label port
+			action
+				fail
+				set "timothy radrickson: port"
+			`	"Thank you," he whispers as tears squeeze out of his eyes. "Thank you."`
+			`	You get the man cleaned up and settled, and then go back to running your ship.`
+				decline
+
+			label somewhere
+			action
+				set "timothy radrickson: agreed"
+			`	Timothy looks at you, his eyes wide and full of tears. "Rand," he whispers. "Rand. I can make good money there. I can turn my life around. B-b-but I'd be okay with anywhere. You d-d-don't have to.."`
+			`	You cut him off. "It's fine, Timothy. I'll take you to Rand."`
+			`	Timothy breaks down in tears. "Thank you. Thank you. Thank you..." he mumbles over and over again.`
+			`	You help him out of the crate and get him cleaned up.`
+				accept
+
+	on complete
+		log "People" "Timothy Radrickson" `A stowaway I found on my ship. He requested a trip to Rand to start a new life, promising to pay back the money he owes.`
+		log `Discovered Timothy, a stowaway, in my ship, and decided to take him where he needed to go. Never learned what Timothy had been fleeing, who he had been, or what he had done that lead him to such dire straits.`
+		event "timothy radrickson: on rand" 340
+		set "timothy radrickson 1 log entry correct"
+		conversation
+			`During the trip Timothy's spirits and health improved, and by the time you arrive on Rand he seems like a different man. Before he steps out of the airlock he turns to you one more time. "Thank you so much, Captain <last>." He shakes your hand.`
+			`	"I mean it, from the bottom of my heart. You've saved my life, and given me hope. I won't forget this; or you. I could never thank you enough."`
+			`	His eyes glistening, Timothy turns from you and exits your ship.`
+
+mission "Timothy Radrickson 2: Interlude (Brig)"
+	landing
+	to offer
+		has "Timothy Radrickson 1: Stowaway: failed"
+		has "timothy radrickson: brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on offer
+		payment 700
+		conversation
+			`When you open the brig to hand your stowaway to the authorities, the odor of the occupant is overwhelming. "Th-th-thank you," he mutters as he is taken away. The authorities determine that he has a petty bounty, barely enough compensation to cover the cost to wash out the brig and replace the food he tossed. That man will probably spend months working off his debts before he has any hope of being released from prison.`
+				decline

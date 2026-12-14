@@ -897,8 +897,8 @@ conversation "Nebulous Damaged Quarloque Salvage"
 	`	You are rummaging through some damaged equipment components when a <structure> collapses onto you, crushing your skull instantly. The station becomes your grave as it implodes in on itself...`
 		explode
 	label retreat
-		clear "searched nebulous quarloque"
 	action
+		clear "searched nebulous quarloque"
 	`	You are forced to return to the <ship> and release the docking clamps. You rapidly distance yourself to a safe distance from the station as it implodes in on itself...`
 		flee
 
@@ -928,13 +928,15 @@ mission "Midnight Quarloque (Nebulous Damaged A)"
 		conversation "Nebulous Damaged Quarloque Salvage"
 
 event "Midnight Destroy Quarloque (Nebulous Damaged A)"
+	planet "Quarloque (Nebulous Damaged A)"
+		add attributes "requires: unlandable"
 	system Nebulous
 		remove object "Quarloque (Nebulous Damaged A)"
 			sprite "planet/midnight quarloque d"
 			distance 8000
 			period 360
 			offset 80
-		add object
+		add object "Quarloque (Nebulous Damaged A)"
 			sprite "planet/midnight quarloque f"
 			distance 8000
 			period 360
@@ -966,13 +968,15 @@ mission "Midnight Quarloque (Nebulous Damaged B)"
 		conversation "Nebulous Damaged Quarloque Salvage"
 
 event "Midnight Destroy Quarloque (Nebulous Damaged B)"
+	planet "Quarloque (Nebulous Damaged B)"
+		add attributes "requires: unlandable"
 	system Nebulous
 		remove object "Quarloque (Nebulous Damaged B)"
 			sprite "planet/midnight quarloque c"
 			distance 8000
 			period 360
 			offset 160
-		add object
+		add object "Quarloque (Nebulous Damaged B)"
 			sprite "planet/midnight quarloque e"
 			distance 8000
 			period 360
@@ -1004,13 +1008,15 @@ mission "Midnight Quarloque (Nebulous Damaged C)"
 		conversation "Nebulous Damaged Quarloque Salvage"
 
 event "Midnight Destroy Quarloque (Nebulous Damaged C)"
+	planet "Quarloque (Nebulous Damaged C)"
+		add attributes "requires: unlandable"
 	system Nebulous
 		remove object "Quarloque (Nebulous Damaged C)"
 			sprite "planet/midnight quarloque d"
 			distance 8000
 			period 360
 			offset 320
-		add object
+		add object "Quarloque (Nebulous Damaged C)"
 			sprite "planet/midnight quarloque f"
 			distance 8000
 			period 360
@@ -2150,7 +2156,7 @@ mission "Cartography: Midnight's Lost Orphan"
 			choice
 				`	(Track the moving object.)`
 			branch orphan
-				random > "midnight madness" - 1
+				not "midnight madness"
 			scene "outfit/nightmare fuel"
 			`	You sense a familiar feeling, like a half forgotten dream beckoning to you from under your hazy subconsciousness...`
 			choice
@@ -2214,6 +2220,9 @@ mission "Cartography: Midnight's Lost Orphan"
 			`	You snatch up the compass and run. As you flee through the empty passages back to your ship, the alien sound of Quash's tortured wails echo behind you. Boarding the <ship>, you get back into orbit and are deciding your next course of action when a fleet of Quarg warships arrives. They hail you.`
 				goto "quarg interrogation"
 			label "deactivated quarloque"
+			action
+				clear "event: deactivate quarloque"
+				event "activate quarloque"
 			scene "outfit/celestial compass"
 			`	You snatch up the compass and run. As you flee through the empty passages back to your ship, the alien sound of Quash's tortured wails echo behind you. Boarding the <ship>, you get back into orbit and immediately notice that the graviton distortions are back. As you are deciding your next course of action, a fleet of Quarg warships arrives. They hail you.`
 
@@ -2291,8 +2300,57 @@ mission "Cartography: Midnight's Lost Orphan"
 			variant
 				"Quarg Tiamat"
 				"Quarg Cockatrice" 2
-				"Quarg Basilisk" 4
-
+				"Quarg Basilisk" 2
+	npc kill
+		to spawn
+			"armament deterrence" >= 14
+		government "Quarg"
+		system
+			distance 1
+		personality entering heroic vindictive
+		fleet
+			names "quarg"
+			cargo 1
+			variant
+				"Quarg Hydra"
+	npc kill
+		to spawn
+			"armament deterrence" >= 21
+		government "Quarg"
+		system
+			distance 1
+		personality entering heroic vindictive
+		fleet
+			names "quarg"
+			cargo 1
+			variant
+				"Quarg Wyvern"
+				"Quarg Wardragon" 2
+	npc kill
+		to spawn
+			"armament deterrence" >= 28
+		government "Quarg"
+		system
+			distance 2
+		personality entering heroic vindictive
+		fleet
+			names "quarg"
+			cargo 1
+			variant
+				"Quarg Drake" 2
+				"Quarg Zilant" 2
+	npc kill
+		to spawn
+			"armament deterrence" >= 35
+		government "Quarg"
+		system
+			distance 2
+		personality entering heroic vindictive
+		fleet
+			names "quarg"
+			cargo 1
+			variant
+				"Quarg Orochi"
 
 mission "Midnight Cartography Quarg Rep Patch"
 	landing
