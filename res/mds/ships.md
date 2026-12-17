@@ -789,18 +789,22 @@ Daily update check: <img src='../img/cross.png' width='15' ></img><br>
 <img src='../../Working/Galaxias/icon.png' height='100'></img><br>
 
 
-[Galaxias.zip](https://github.com/Hecter94/EndlessSky-PluginArchive/releases/download/Latest/Galaxias.zip) | 133.34 kb | 2023-07-27 | [view files](https://github.com/Hecter94/EndlessSky-PluginArchive/tree/main/Working/Galaxias/) <br>
+[Galaxias.zip](https://github.com/Hecter94/EndlessSky-PluginArchive/releases/download/Latest/Galaxias.zip) | 139.24 kb | 2026-12-17 | [view files](https://github.com/Hecter94/EndlessSky-PluginArchive/tree/main/Working/Galaxias/) <br>
 Author: mdpiper | Category: Ships <br>
-[https://github.com/mdpiper/galaxias](https://github.com/mdpiper/galaxias) (last commit 2023-03-22) <br>
+[https://github.com/mdpiper/galaxias](https://github.com/mdpiper/galaxias) (last commit 2026-12-16) <br>
 
 >An Endless Sky plugin for the Galaxias fast battlecruiser.
 >
 
 <details>
 <summary>:blue_book: Plugin readme</summary>
-<blockquote># galaxias
+<blockquote>This repository has moved to https://codeberg.org/mdpiper/galaxias.
+
+```
+# galaxias
 
 An Endless Sky plugin for the Galaxias fast battlecruiser.
+```
 
 </blockquote>
 </details>
